@@ -16,6 +16,8 @@ def align_series(instrument_prices, benchmark_prices):
 
 
 def calculate_period_return(prices):
+    if not prices:
+        raise ValueError("Period return requires at least one price.")
     first_close = prices[0]["close"]
     last_close = prices[-1]["close"]
 
