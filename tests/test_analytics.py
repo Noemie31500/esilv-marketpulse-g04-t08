@@ -38,3 +38,8 @@ def test_calculate_max_drawdown():
     prices = [{"close": 100}, {"close": 120}, {"close": 90}, {"close": 110}]
 
     assert calculate_max_drawdown(prices) == pytest.approx(25.0)
+
+
+def test_calculate_period_return_rejects_empty_prices():
+    with pytest.raises(ValueError, match="at least one price"):
+        calculate_period_return([])
