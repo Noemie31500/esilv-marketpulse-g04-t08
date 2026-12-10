@@ -1,6 +1,11 @@
 import pytest
 
-from analytics import align_series, calculate_daily_returns, calculate_period_return
+from analytics import (
+    align_series,
+    calculate_daily_returns,
+    calculate_max_drawdown,
+    calculate_period_return,
+)
 
 
 def test_align_series_keeps_only_shared_dates_in_order():
@@ -27,3 +32,9 @@ def test_calculate_daily_returns_with_one_observation_is_empty():
     prices = [{"date": "2026-01-05", "ticker": "AAPL", "close": 100}]
 
     assert calculate_daily_returns(prices) == []
+
+
+def test_calculate_max_drawdown():
+    prices = [{"close": 100}, {"close": 120}, {"close": 90}, {"close": 110}]
+
+    assert calculate_max_drawdown(prices) == pytest.approx(25.0)
