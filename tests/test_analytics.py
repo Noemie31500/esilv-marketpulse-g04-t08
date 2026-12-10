@@ -37,7 +37,7 @@ def test_calculate_daily_returns_with_one_observation_is_empty():
 def test_calculate_max_drawdown():
     prices = [{"close": 100}, {"close": 120}, {"close": 90}, {"close": 110}]
 
-    assert calculate_max_drawdown(prices) == pytest.approx(25.0)
+    assert calculate_max_drawdown(prices, price_field="close") == pytest.approx(25.0)
 
 
 def test_calculate_period_return_rejects_empty_prices():
