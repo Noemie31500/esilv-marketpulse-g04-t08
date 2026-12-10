@@ -67,11 +67,11 @@ def calculate_daily_returns(prices):
     return returns
 
 
-def calculate_max_drawdown(prices):
-    peak = prices[0]["close"]
+def calculate_max_drawdown(prices, *, price_field):
+    peak = prices[0][price_field]
     max_drawdown = 0.0
     for row in prices:
-        close = row["close"]
+        close = row[price_field]
         peak = max(peak, close)
         max_drawdown = max(max_drawdown, (1 - close / peak) * 100)
     return max_drawdown
