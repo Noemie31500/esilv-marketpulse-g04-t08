@@ -230,6 +230,21 @@ The complete dependency model, including standard-library modules, transitive de
 
 Do not add packages that are not actually required by the implementation.
 
+## Continuous integration (TD13)
+
+GitHub Actions runs Ruff and pytest on pull requests and on `main`.
+After the checks pass on `main`, the release workflow tags `fix:` as a patch,
+`feat:` as a minor release and a breaking change as a major release.
+
+Run the checks locally with Python 3.12.
+
+```bash
+python -m pip install -r requirements.txt
+ruff check .
+ruff format --check .
+pytest -q
+```
+
 ## Bloomberg teaching modes
 
 The Bloomberg stage supports two authorized classroom modes:
